@@ -1,0 +1,11 @@
+{
+  "font": "C:/Windows/Fonts/times.ttf",
+  "angle": 23.5,
+  "size": 0.0172,
+  "color": [226, 226, 226],
+  "opacity": 0.96,
+  "lines": [
+    { "text": "Ativo que auxilia na", "center": [0.3867, 0.4156] },
+    { "text": "luminosidade da pele", "center": [0.3784, 0.4263] }
+  ]
+}

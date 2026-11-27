@@ -31,14 +31,15 @@ const manifest = portrait ? portraitManifest : landscapeManifest;
 // cresce conforme a tela visível encolhe (Safari com as barras), até o conta-gotas encostar na
 // barra de navegação. Frasco medido em f_0000 do filme vertical (fração da altura do quadro):
 // topo do conta-gotas e base do vidro.
-// TODO(filme): BASE_LIFT, PORTRAIT_BOTTLE, focus e lift são provisórios até o filme existir.
 const BASE_LIFT = 0;
-const PORTRAIT_BOTTLE = { top: 0.2, bottom: 0.6 };
+const PORTRAIT_BOTTLE = { top: 0.125, bottom: 0.52 };
 const LIFT_GAP = 12;
 
-const LANDSCAPE_FOCUS = [0.62, 0.62, 0.62, 0.62, 0.62, 0.62];
-const PORTRAIT_FOCUS = [0.5, 0.5, 0.5, 0.5, 0.5, 0.5];
-const PORTRAIT_LIFT = [BASE_LIFT, BASE_LIFT, BASE_LIFT, 0, 0, 0];
+const LANDSCAPE_FOCUS = [0.67, 0.69, 0.64, 0.68, 0.57, 0.63];
+const PORTRAIT_FOCUS = [0.5, 0.5, 0.47, 0.6, 0.55, 0.5];
+// "Como usar" e o cartão de compra são os blocos mais altos: ali o quadro sobe um pouco para a
+// amostra e o rótulo do frasco não ficarem atrás do texto.
+const PORTRAIT_LIFT = [BASE_LIFT, BASE_LIFT, BASE_LIFT, 0, 0.06, 0.05];
 
 function heroLift() {
   const rect = canvas.getBoundingClientRect();
@@ -137,7 +138,25 @@ function loop(now) {
 }
 
 // Só em dev: permite inspecionar e avançar o loop à mão (aba em segundo plano congela o rAF).
-if (import.meta.env.DEV) window.__film = { film, lenis, frameAt, onScroll, step };
+if (import.meta.env.DEV) {
+  // go(id) leva a página até uma seção e roda o loop até o filme chegar no quadro dela — é o
+  // que se usa para conferir cada cena num painel de preview que não está visível.
+  const go = async (id, extra = 0) => {
+    const y = document.getElementById(id).getBoundingClientRect().top + window.scrollY + extra;
+    if (lenis) lenis.scrollTo(y, { immediate: true, force: true });
+    else window.scrollTo(0, y);
+    onScroll(y);
+    let t = performance.now();
+    for (let i = 0; i < 460; i++) {
+      t += 16;
+      step(t);
+      if (i % 40 === 0) await new Promise((resolve) => setTimeout(resolve, 60));
+    }
+    document.querySelectorAll(".reveal").forEach((el) => el.classList.add("in"));
+    return { scroll: Math.round(window.scrollY), frame: Math.round(film.cursor), lift: film.lift };
+  };
+  window.__film = { film, lenis, frameAt, onScroll, step, go };
+}
 
 // Links de compra: os do topo levam 1 unidade; o do cartão segue o seletor de quantidade.
 // O href já vem pronto no HTML (1 unidade) para funcionar mesmo sem JS.
@@ -172,7 +191,9 @@ const reveal = new IntersectionObserver(
         reveal.unobserve(entry.target);
       }
     }),
-  { threshold: 0.25, rootMargin: "0px 0px -10% 0px" },
+  // No celular o texto fica parado no pé da tela (o .stage é sticky): com a margem de baixo
+  // negativa, um parágrafo curto nunca passava do limite e ficava invisível a cena inteira.
+  { threshold: 0.15, rootMargin: portrait ? "0px" : "0px 0px -10% 0px" },
 );
 document.querySelectorAll(".reveal").forEach((el) => reveal.observe(el));
 

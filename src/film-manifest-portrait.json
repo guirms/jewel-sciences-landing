@@ -1,14 +1,14 @@
 {
-  "count": 0,
-  "width": 1080,
-  "height": 1920,
+  "count": 944,
+  "width": 900,
+  "height": 1600,
   "keys": [
     0,
-    0,
-    0,
-    0,
-    0,
-    0
+    186,
+    373,
+    561,
+    747,
+    943
   ],
   "path": "frames-portrait/f_",
   "ext": ".webp"

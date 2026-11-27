@@ -35,8 +35,29 @@ e "Detalhes premium").
 --quality (padrão 80) é a qualidade do webp. O vertical usa 75: na tela do celular não
 se nota, e o filme cai de ~41 para ~34 MB (o mesmo peso do horizontal).
 
+--width W reduz os quadros para W pixels de largura (mantendo a proporção) antes de gravar:
+os clipes ampliados para 1080p ficam mais nítidos, mas 1920 px por quadro pesa o dobro.
+
+--zoom CENA:A,B,C,D:ESCALA aproxima a imagem de uma cena, ancorada no pé do quadro: sobe de 1
+até ESCALA entre os quadros A e B, segura até C e volta a 1 em D. Serve para tirar de quadro
+um defeito que fica só na borda de cima (o Veo às vezes põe um dedo encostando na tampa,
+mesmo com "sem mãos" no pedido). Os números são quadros da própria cena.
+
+--trim F corta a fração F de cada borda (0.008 = 0,8%) e devolve o quadro ao tamanho original.
+As imagens-chave do Nano Banana (1376x768) são um pouco mais largas que 16:9, e o Veo completa
+a diferença com 2 ou 3 linhas pretas em cima e embaixo (ou nas laterais, no vertical): na
+página elas viravam um fio escuro na borda da tela.
+
+--end-label spec.json reescreve as duas linhas miúdas do rótulo no último quadro (o quadro em
+que o filme descansa, atrás do cartão de compra): em plano aberto o Veo embaralha texto
+pequeno ("luminatidade"). O spec dá, em frações do quadro, o centro, o ângulo e o tamanho de
+cada linha; as letras antigas são apagadas (filtro de mínimo: traço claro fino sobre fundo
+escuro some) e o texto certo é desenhado por cima. --end-hold N acrescenta N quadros de fusão
+do último quadro original para o corrigido, para a troca não aparecer como um salto.
+
 --mp4 grava também um vídeo (24 fps, H.264, sem áudio) com exatamente os mesmos quadros,
-para quem quer o filme fora da página. --debug-dir salva uma tira de quadros de cada
+para quem quer o filme fora da página. Com --mp4-only nada é gravado em public/ nem no
+manifesto: serve para exportar o vídeo na resolução cheia dos clipes (sem --width). --debug-dir salva uma tira de quadros de cada
 emenda, para conferir o corte a olho.
 """
 
@@ -47,7 +68,7 @@ from pathlib import Path
 
 import av
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_CLIPS = ROOT.parent.parent / "scopes" / "serum-ghk-cu-scroll-landing" / "clips"
@@ -58,9 +79,48 @@ FPS = 24
 TRIM_PENALTY = 0.05  # custo, em níveis de cinza, de cada quadro descartado na emenda
 
 
-def decode(path: Path, curve) -> list[Image.Image]:
+def smooth(t: float) -> float:
+    t = min(1.0, max(0.0, t))
+    return t * t * (3 - 2 * t)
+
+
+def zoom_scale(i: int, ramp: tuple[int, int, int, int, float]) -> float:
+    a, b, c, d, scale = ramp
+    if i <= a or i >= d:
+        return 1.0
+    if i < b:
+        return 1 + (scale - 1) * smooth((i - a) / max(1, b - a))
+    if i <= c:
+        return scale
+    return 1 + (scale - 1) * smooth((d - i) / max(1, d - c))
+
+
+def zoomed(image: Image.Image, scale: float) -> Image.Image:
+    """Aproxima mantendo o pé e o centro horizontal do quadro: o que sai é a faixa de cima."""
+    if scale <= 1.0005:
+        return image
+    w, h = image.size
+    cw, ch = w / scale, h / scale
+    box = ((w - cw) / 2, h - ch, (w + cw) / 2, h)
+    return image.resize((w, h), Image.LANCZOS, box=box)
+
+
+def trimmed(image: Image.Image, fraction: float) -> Image.Image:
+    w, h = image.size
+    dx, dy = w * fraction, h * fraction
+    return image.resize((w, h), Image.LANCZOS, box=(dx, dy, w - dx, h - dy))
+
+
+def decode(path: Path, curve, width: int | None, ramp, trim: float) -> list[Image.Image]:
     with av.open(str(path)) as container:
         frames = [frame.to_image() for frame in container.decode(container.streams.video[0])]
+    if trim:
+        frames = [trimmed(image, trim) for image in frames]
+    if ramp:
+        frames = [zoomed(image, zoom_scale(i, ramp)) for i, image in enumerate(frames)]
+    if width and frames and frames[0].width != width:
+        height = round(width * frames[0].height / frames[0].width / 2) * 2
+        frames = [image.resize((width, height), Image.LANCZOS) for image in frames]
     return [image.point(curve) for image in frames] if curve else frames
 
 
@@ -102,6 +162,46 @@ def save_strip(images: list[Image.Image], labels: list[str], path: Path) -> None
     sheet.save(path, quality=85)
 
 
+def patch_label(image: Image.Image, spec: dict) -> Image.Image:
+    """Apaga as linhas miúdas do rótulo e escreve o texto certo no lugar (ver --end-label)."""
+    w, h = image.size
+    angle = spec["angle"]
+    size = spec["size"] * w
+    font = ImageFont.truetype(spec["font"], round(size * 4))
+    scale = 4
+
+    # 1. texto novo, em 4x, girado e reduzido: uma camada por linha
+    layers = []
+    for line in spec["lines"]:
+        box = font.getbbox(line["text"])
+        tw, th = box[2] - box[0], box[3] - box[1]
+        pad = round(size * scale)
+        layer = Image.new("L", (tw + 2 * pad, th + 2 * pad), 0)
+        ImageDraw.Draw(layer).text((pad - box[0], pad - box[1]), line["text"], font=font, fill=255)
+        layer = layer.rotate(-angle, resample=Image.BICUBIC, expand=True)
+        layer = layer.resize((max(1, layer.width // scale), max(1, layer.height // scale)), Image.LANCZOS)
+        cx, cy = line["center"][0] * w, line["center"][1] * h
+        layers.append((layer, round(cx - layer.width / 2), round(cy - layer.height / 2)))
+
+    # 2. apaga o texto antigo: só na área (alargada) das linhas novas
+    area = Image.new("L", (w, h), 0)
+    for layer, x, y in layers:
+        area.paste(255, (x, y), layer.point(lambda v: 255 if v > 8 else 0))
+    grow = max(3, round(size * 1.3) | 1)
+    area = area.filter(ImageFilter.MaxFilter(grow)).filter(ImageFilter.GaussianBlur(size * 0.35))
+    kernel = max(3, round(size * 0.9) | 1)
+    erased = image.filter(ImageFilter.MinFilter(kernel)).filter(ImageFilter.GaussianBlur(size * 0.25))
+    out = Image.composite(erased, image, area)
+
+    # 3. desenha o texto novo, um pouco macio como o resto do quadro
+    ink = Image.new("RGB", (w, h), tuple(spec.get("color", (214, 214, 214))))
+    alpha = Image.new("L", (w, h), 0)
+    for layer, x, y in layers:
+        alpha.paste(ImageChops.lighter(alpha.crop((x, y, x + layer.width, y + layer.height)), layer), (x, y))
+    alpha = alpha.filter(ImageFilter.GaussianBlur(spec.get("soften", 0.35) * size / 13)).point(lambda v: round(v * spec.get("opacity", 0.9)))
+    return Image.composite(ink, out, alpha)
+
+
 class Mp4Writer:
     """Encoda os quadros num H.264 via o ffmpeg que vem com o imageio_ffmpeg."""
 
@@ -139,13 +239,24 @@ def main() -> None:
     parser.add_argument("--quality", type=int, default=QUALITY)
     parser.add_argument("--junction", type=int, default=48, help="quadros de cada lado onde procurar o corte")
     parser.add_argument("--dissolve", type=int, default=8, help="quadros de fusão em volta de cada corte")
+    parser.add_argument("--width", type=int, help="largura final dos quadros (padrão: a do clipe)")
+    parser.add_argument("--trim", type=float, default=0.0, help="fração cortada de cada borda")
+    parser.add_argument("--zoom", action="append", default=[], metavar="CENA:A,B,C,D:ESCALA")
+    parser.add_argument("--end-label", type=Path, help="spec JSON das linhas do rótulo no último quadro")
+    parser.add_argument("--end-hold", type=int, default=10, help="quadros de fusão até o quadro corrigido")
     parser.add_argument("--mp4", type=Path)
+    parser.add_argument("--mp4-only", action="store_true")
     parser.add_argument("--debug-dir", type=Path)
     args = parser.parse_args()
 
     clips = sorted(args.clips_dir.glob("c[0-9]*.mp4"), key=lambda p: int(p.stem[1:]))
     if not clips:
         parser.exit(1, f"nenhum clipe c*.mp4 em {args.clips_dir}\n")
+    ramps = {}
+    for spec in args.zoom:
+        clip_number, points, scale = spec.split(":")
+        a, b, c, d = (int(v) for v in points.split(","))
+        ramps[int(clip_number)] = (a, b, c, d, float(scale))
     curve = None
     if args.gamma != 1.0:
         curve = [round(255 * (i / 255) ** args.gamma) for i in range(256)] * 3
@@ -154,9 +265,12 @@ def main() -> None:
     public = (ROOT / "public").resolve()
     if not out_dir.is_relative_to(public):
         parser.exit(1, f"--out precisa ficar dentro de {public}\n")
-    out_dir.mkdir(parents=True, exist_ok=True)
-    for old in out_dir.glob("f_*.webp"):
-        old.unlink()
+    if args.mp4_only and not args.mp4:
+        parser.exit(1, "--mp4-only precisa de --mp4" + chr(10))
+    if not args.mp4_only:
+        out_dir.mkdir(parents=True, exist_ok=True)
+        for old in out_dir.glob("f_*.webp"):
+            old.unlink()
     if args.debug_dir:
         args.debug_dir.mkdir(parents=True, exist_ok=True)
 
@@ -170,7 +284,8 @@ def main() -> None:
         size = image.size
         if args.mp4 and mp4 is None:
             mp4 = Mp4Writer(args.mp4, size)
-        image.save(out_dir / f"f_{index:04d}.webp", "WEBP", quality=args.quality, method=4)
+        if not args.mp4_only:
+            image.save(out_dir / f"f_{index:04d}.webp", "WEBP", quality=args.quality, method=4)
         if mp4:
             mp4.write(image)
         index += 1
@@ -179,7 +294,7 @@ def main() -> None:
     pending: list[Image.Image] = []
     hold = args.junction + args.dissolve
     for n, clip in enumerate(clips):
-        frames = decode(clip, curve)
+        frames = decode(clip, curve, args.width, ramps.get(int(clip.stem[1:])), args.trim)
         if n == 0:
             frames = frames[args.first_clip_start :]
         else:
@@ -214,6 +329,10 @@ def main() -> None:
         pending = frames[-hold:]
     for image in pending:
         emit(image)
+    if args.end_label:
+        patched = patch_label(pending[-1], json.loads(args.end_label.read_text(encoding="utf-8")))
+        for t in range(1, args.end_hold + 1):
+            emit(blend(pending[-1], patched, t / args.end_hold))
     keys.append(index - 1)
     if mp4:
         mp4.close()
@@ -221,6 +340,10 @@ def main() -> None:
     if any(not 0 < k < index - 1 for k in args.extra_key):
         parser.exit(1, f"--extra-key precisa ficar entre 1 e {index - 2}\n")
     keys = sorted(set(keys + args.extra_key))
+
+    if args.mp4_only:
+        print(f"{index} quadros em {args.mp4} ({size[0]}x{size[1]}), keys {keys}")
+        return
 
     manifest = {
         "count": index,

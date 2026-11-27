@@ -559,7 +559,7 @@ body.ready .hero .reveal {
 
   .stage {
     align-items: flex-end;
-    padding: 6rem 0 3rem;
+    padding: 6rem 0 2rem;
   }
 
   /* Véu pérola atrás do bloco de texto, que anda junto com ele: contraste garantido mesmo quando
@@ -573,9 +573,15 @@ body.ready .hero .reveal {
     content: "";
     position: absolute;
     z-index: -1;
-    inset: -6rem -1.25rem -3rem;
-    background: linear-gradient(180deg, rgba(var(--scrim), 0) 0, rgba(var(--scrim), 0.92) 6rem, rgba(var(--scrim), 0.92) 100%);
+    inset: -3.5rem -1.25rem -2rem;
+    background: linear-gradient(180deg, rgba(var(--scrim), 0) 0, rgba(var(--scrim), 0.9) 3.5rem, rgba(var(--scrim), 0.9) 100%);
     pointer-events: none;
+  }
+
+  /* No topo o chão do filme já é branco: o véu começa rente ao texto para não apagar o pedestal. */
+  .hero .col::before {
+    top: -1.25rem;
+    background: linear-gradient(180deg, rgba(var(--scrim), 0) 0, rgba(var(--scrim), 0.9) 1.25rem, rgba(var(--scrim), 0.9) 100%);
   }
 
   .pill {
@@ -587,12 +593,37 @@ body.ready .hero .reveal {
     display: none;
   }
 
+  /* O frasco ocupa a metade de cima do filme vertical; o texto do topo precisa caber na de
+     baixo mesmo num iPhone com as barras do Safari (~660 px visíveis). */
+  .eyebrow {
+    margin-bottom: 0.6rem;
+  }
+
   .title {
-    font-size: clamp(3.6rem, 21vw, 5.6rem);
+    font-size: clamp(3.2rem, 17vw, 4.6rem);
+    margin-bottom: 0.8rem;
+  }
+
+  .kind {
+    margin-bottom: 0.9rem;
+    font-size: 0.8rem;
   }
 
   .lead {
-    font-size: 1.05rem;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .lead .wide {
+    display: none;
+  }
+
+  .actions {
+    margin-top: 1.2rem;
+  }
+
+  .display {
+    margin-bottom: 0.8rem;
   }
 
   .scroll-hint {
@@ -600,7 +631,31 @@ body.ready .hero .reveal {
   }
 
   .card {
-    padding: 1.6rem;
+    padding: 1.25rem 1.35rem;
+  }
+
+  .card .eyebrow {
+    margin-bottom: 0.3rem;
+  }
+
+  .card-tagline {
+    margin-top: 0.3rem;
+  }
+
+  .price-line {
+    margin-top: 0.7rem;
+  }
+
+  .price {
+    font-size: 2.2rem;
+  }
+
+  .buy-row {
+    margin-top: 0.9rem;
+  }
+
+  .fine {
+    margin-top: 0.7rem;
   }
 }
 

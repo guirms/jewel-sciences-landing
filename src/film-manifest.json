@@ -1,14 +1,14 @@
 {
-  "count": 0,
-  "width": 1920,
-  "height": 1080,
+  "count": 943,
+  "width": 1600,
+  "height": 900,
   "keys": [
     0,
-    0,
-    0,
-    0,
-    0,
-    0
+    186,
+    372,
+    560,
+    746,
+    942
   ],
   "path": "frames/f_",
   "ext": ".webp"
