@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Sérum Facial GHK-Cu · Jewel Sciences</title>
+    <meta
+      name="description"
+      content="Sérum Facial GHK-Cu, da Jewel Sciences: o ativo que auxilia na luminosidade da pele. 30 ml."
+    />
+    <!-- Prévia ao compartilhar o link (WhatsApp, Instagram, Facebook): a imagem precisa de URL absoluta. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Sérum Facial GHK-Cu · Jewel Sciences" />
+    <meta
+      property="og:description"
+      content="O ativo que auxilia na luminosidade da pele, em um sérum facial de 30 ml. R$ 119,90."
+    />
+    <meta property="og:image" content="https://serumfacial.vonsher.com.br/og-image.jpg" />
+    <meta property="og:url" content="https://serumfacial.vonsher.com.br/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- Ícone da aba: a gota da marca. O .ico atende navegadores antigos e o PNG a tela inicial do iPhone. -->
+    <link rel="icon" href="favicon.ico" sizes="32x32" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <meta name="theme-color" content="#f3f5f7" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <canvas id="film" aria-hidden="true"></canvas>
+    <div class="scrim" aria-hidden="true"></div>
+    <div class="progress" id="progress" aria-hidden="true"></div>
+
+    <div class="veil" id="veil" aria-hidden="true">
+      <b>GHK-Cu</b>
+      <span class="veil-track"><i id="veil-bar"></i></span>
+      <small>Jewel Sciences</small>
+    </div>
+
+    <nav class="nav" aria-label="Principal">
+      <div class="pill">
+        <a class="brand" href="#topo">Jewel Sciences</a>
+        <a class="link" href="#frasco">O frasco</a>
+        <a class="link" href="#ativo">O ativo</a>
+        <a class="link" href="#textura">Textura</a>
+        <a class="link" href="#uso">Como usar</a>
+        <a class="cta" href="#comprar">Comprar</a>
+      </div>
+    </nav>
+
+    <!--
+      Cada cena chega à imagem-chave data-key do filme quando o topo dela encosta no topo da
+      tela; a altura da cena é o quanto de scroll o trecho seguinte do filme consome.
+      O .stage gruda no topo, então o texto fica parado enquanto a cena dele roda.
+    -->
+    <main>
+      <header class="scene hero" id="topo" data-key="0">
+        <div class="stage">
+          <div class="col">
+            <p class="eyebrow reveal">Jewel Sciences</p>
+            <h1 class="title reveal">GHK-Cu</h1>
+            <p class="kind reveal">Sérum facial</p>
+            <p class="lead reveal">
+              O ativo que auxilia na luminosidade da pele, em um sérum de textura leve para o
+              rosto. 30 ml.
+            </p>
+            <div class="actions reveal">
+              <a class="btn" data-checkout href="https://checkout.naxe.com.br/checkout?offers=Jdgx8s-1"
+                >Comprar · R$ 119,90</a
+              >
+              <a class="ghost" href="#frasco">Descobrir</a>
+            </div>
+          </div>
+          <p class="scroll-hint" aria-hidden="true">Role para abrir <i></i></p>
+        </div>
+      </header>
+
+      <section class="scene" id="frasco" data-key="1">
+        <div class="stage">
+          <div class="col">
+            <p class="eyebrow reveal">O frasco</p>
+            <h2 class="display reveal">Uma joia na sua rotina.</h2>
+            <p class="body reveal">
+              Vidro espesso em preto profundo, com anel e conta-gotas espelhados. Protege a fórmula
+              e entrega a medida certa, gota a gota.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene tall" id="ativo" data-key="2">
+        <div class="stage">
+          <div class="col">
+            <p class="eyebrow reveal">O ativo</p>
+            <h2 class="display reveal">GHK-Cu, o peptídeo de cobre.</h2>
+            <p class="body reveal">
+              Três aminoácidos ligados ao cobre. No sérum da Jewel Sciences, é o ativo que auxilia
+              na luminosidade da pele.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" id="textura" data-key="3">
+        <div class="stage">
+          <div class="col">
+            <p class="eyebrow reveal">Textura</p>
+            <h2 class="display reveal">Leve, fluida, luminosa.</h2>
+            <p class="body reveal">
+              Uma gota se espalha fácil e não pesa. Fica na pele como um véu de luz.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene" id="uso" data-key="4">
+        <div class="stage">
+          <div class="col">
+            <p class="eyebrow reveal">Como usar</p>
+            <h2 class="display reveal">Algumas gotas bastam.</h2>
+            <ol class="steps reveal">
+              <li><b>i</b>Com a pele limpa e seca, aplique de 2 a 3 gotas no rosto.</li>
+              <li><b>ii</b>Espalhe com as pontas dos dedos, do centro para fora.</li>
+              <li><b>iii</b>Finalize com o seu hidratante e, de dia, protetor solar.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene buy" id="comprar" data-key="5">
+        <div class="stage">
+          <div class="col">
+            <div class="card reveal">
+              <p class="eyebrow">Jewel Sciences</p>
+              <h2 class="display">GHK-Cu</h2>
+              <p class="card-sub">Sérum Facial · 30 ml</p>
+              <p class="card-tagline">Ciência. Regeneração. Beleza real.</p>
+              <p class="price-line">
+                <strong class="price">R$ 119,90</strong>
+              </p>
+              <div class="buy-row">
+                <div class="qty" role="group" aria-label="Quantidade">
+                  <button type="button" class="qty-btn" data-qty-step="-1" aria-label="Diminuir quantidade">
+                    −
+                  </button>
+                  <output class="qty-value" id="qty" aria-live="polite">1</output>
+                  <button type="button" class="qty-btn" data-qty-step="1" aria-label="Aumentar quantidade">
+                    +
+                  </button>
+                </div>
+                <a class="btn" id="buy-link" data-checkout href="https://checkout.naxe.com.br/checkout?offers=Jdgx8s-1"
+                  >Comprar</a
+                >
+              </div>
+              <p class="fine">Frete e prazo calculados no checkout. Pagamento seguro pela Naxe.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="foot-inner">
+        <b class="foot-brand">Jewel Sciences</b>
+        <p>Sérum Facial GHK-Cu · 30 ml</p>
+        <p class="foot-pay">Pagamento seguro pela Naxe</p>
+        <p class="fine">© 2026 Jewel Sciences Cosméticos. Todos os direitos reservados.</p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

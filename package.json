@@ -1,0 +1,19 @@
+{
+  "name": "jewel-sciences-landing",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "frames": "python -I scripts/extract_frames.py ../../scopes/serum-ghk-cu-scroll-landing/clips --mp4 ../../scopes/serum-ghk-cu-scroll-landing/export/serum-ghk-cu-film-16x9.mp4",
+    "frames:portrait": "python -I scripts/extract_frames.py ../../scopes/serum-ghk-cu-scroll-landing/clips-vertical --out public/frames-portrait --manifest src/film-manifest-portrait.json --quality 75 --mp4 ../../scopes/serum-ghk-cu-scroll-landing/export/serum-ghk-cu-film-9x16.mp4"
+  },
+  "devDependencies": {
+    "vite": "^7.3.7"
+  },
+  "dependencies": {
+    "lenis": "^1.3.27"
+  }
+}
