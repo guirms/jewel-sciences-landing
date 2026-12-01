@@ -23,12 +23,7 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <meta name="theme-color" content="#f3f5f7" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" href="fonts/unbounded-900.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body>
     <canvas id="film" aria-hidden="true"></canvas>
@@ -36,6 +31,7 @@
     <div class="progress" id="progress" aria-hidden="true"></div>
 
     <div class="veil" id="veil" aria-hidden="true">
+      <img class="veil-mark" src="brand/mark.svg" alt="" width="72" height="68" />
       <b>GHK-Cu</b>
       <span class="veil-track"><i id="veil-bar"></i></span>
       <small>Jewel Sciences</small>
@@ -43,10 +39,12 @@
 
     <nav class="nav" aria-label="Principal">
       <div class="pill">
-        <a class="brand" href="#topo">Jewel Sciences</a>
+        <a class="brand" href="#topo" aria-label="Jewel Sciences, voltar ao topo"
+          ><img src="brand/wordmark-light.svg" alt="Jewel Sciences" width="122" height="20"
+        /></a>
         <a class="link" href="#frasco">O frasco</a>
         <a class="link" href="#ativo">O ativo</a>
-        <a class="link" href="#textura">Textura</a>
+        <a class="link" href="#assinatura">A marca</a>
         <a class="link" href="#uso">Como usar</a>
         <a class="cta" href="#comprar">Comprar</a>
       </div>
@@ -61,9 +59,9 @@
       <header class="scene hero" id="topo" data-key="0">
         <div class="stage">
           <div class="col">
-            <p class="eyebrow reveal">Jewel Sciences</p>
+            <p class="eyebrow reveal">Jewel Sciences · Sérum facial</p>
             <h1 class="title reveal">GHK-Cu</h1>
-            <p class="kind reveal">Sérum facial</p>
+            <p class="tagline reveal"><span>Ciência</span><i>✦</i><span>Regeneração</span><i>✦</i><span>Beleza real</span></p>
             <p class="lead reveal">
               O ativo que auxilia na luminosidade da pele<span class="wide">, em um sérum de textura leve
               para o rosto</span>.<span class="wide"> 30&nbsp;ml.</span>
@@ -82,7 +80,7 @@
       <section class="scene" id="frasco" data-key="1">
         <div class="stage">
           <div class="col">
-            <p class="eyebrow reveal">O frasco</p>
+            <p class="eyebrow reveal"><b>01</b>O frasco</p>
             <h2 class="display reveal">Uma joia na sua rotina.</h2>
             <p class="body reveal">
               Vidro espesso em preto profundo, com anel e conta-gotas espelhados. Protege a fórmula
@@ -95,7 +93,7 @@
       <section class="scene tall" id="ativo" data-key="2">
         <div class="stage">
           <div class="col">
-            <p class="eyebrow reveal">O ativo</p>
+            <p class="eyebrow reveal"><b>02</b>O ativo</p>
             <h2 class="display reveal">GHK-Cu, o peptídeo de cobre.</h2>
             <p class="body reveal">
               Três aminoácidos ligados ao cobre. No sérum da Jewel Sciences, é o ativo que auxilia
@@ -105,10 +103,56 @@
         </div>
       </section>
 
+      <!--
+        A assinatura da marca, com as artes da campanha da cliente: faixa opaca sem cena própria
+        do filme — a âncora repete a imagem-chave 3, então o filme fica parado nela enquanto a
+        faixa passa e segue de onde estava na cena seguinte.
+      -->
+      <section class="manifesto" id="assinatura" data-key="3" aria-labelledby="assinatura-title">
+        <div class="marquee" aria-hidden="true">
+          <div class="marquee-track">
+            <span>GHK-Cu</span><i>✦</i><span>Ciência</span><i>✦</i><span>Regeneração</span><i>✦</i><span>Beleza real</span><i>✦</i><span>Jewel Sciences</span><i>✦</i>
+            <span>GHK-Cu</span><i>✦</i><span>Ciência</span><i>✦</i><span>Regeneração</span><i>✦</i><span>Beleza real</span><i>✦</i><span>Jewel Sciences</span><i>✦</i>
+          </div>
+        </div>
+        <div class="manifesto-inner">
+          <div class="manifesto-head reveal">
+            <p class="eyebrow">A assinatura Jewel Sciences</p>
+            <h2 class="manifesto-title" id="assinatura-title">
+              Ciência.<br />Regeneração.<br /><em>Beleza real.</em>
+            </h2>
+            <p class="manifesto-lead">
+              Três palavras que guiam a marca e estão em cada frasco: um ativo de ponta, o cuidado de
+              todos os dias e uma beleza que é sua.
+            </p>
+          </div>
+          <ul class="pillars">
+            <li class="pillar reveal">
+              <figure><img src="campaign/ciencia.webp" width="720" height="900" alt="Frasco do sérum GHK-Cu entre moléculas e uma hélice de DNA em luz azul" loading="lazy" /></figure>
+              <p class="pillar-n">01</p>
+              <h3>Ciência</h3>
+              <p>GHK-Cu: um tripeptídeo ligado ao cobre, o ativo que dá nome ao sérum.</p>
+            </li>
+            <li class="pillar reveal">
+              <figure><img src="campaign/regeneracao.webp" width="720" height="900" alt="Frasco do sérum envolto por espirais de luz dourada" loading="lazy" /></figure>
+              <p class="pillar-n">02</p>
+              <h3>Regeneração</h3>
+              <p>Constância é o segredo: poucas gotas, todos os dias, no ritual de cuidado do rosto.</p>
+            </li>
+            <li class="pillar reveal">
+              <figure><img src="campaign/beleza-real.webp" width="720" height="900" alt="Frasco do sérum dentro de uma gota de água cristalina" loading="lazy" /></figure>
+              <p class="pillar-n">03</p>
+              <h3>Beleza real</h3>
+              <p>O ativo que auxilia na luminosidade da pele, para um brilho que é seu.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
       <section class="scene" id="textura" data-key="3">
         <div class="stage">
           <div class="col">
-            <p class="eyebrow reveal">Textura</p>
+            <p class="eyebrow reveal"><b>03</b>Textura</p>
             <h2 class="display reveal">Leve, fluida, luminosa.</h2>
             <p class="body reveal">
               Uma gota se espalha fácil e não pesa. Fica na pele como um véu de luz.
@@ -120,12 +164,12 @@
       <section class="scene" id="uso" data-key="4">
         <div class="stage">
           <div class="col">
-            <p class="eyebrow reveal">Como usar</p>
+            <p class="eyebrow reveal"><b>04</b>Como usar</p>
             <h2 class="display reveal">Algumas gotas bastam.</h2>
             <ol class="steps reveal">
-              <li><b>i</b>Com a pele limpa e seca, aplique de 2 a 3 gotas no rosto.</li>
-              <li><b>ii</b>Espalhe com as pontas dos dedos, do centro para fora.</li>
-              <li><b>iii</b>Finalize com o seu hidratante e, de dia, protetor solar.</li>
+              <li><b>1</b>Com a pele limpa e seca, aplique de 2 a 3 gotas no rosto.</li>
+              <li><b>2</b>Espalhe com as pontas dos dedos, do centro para fora.</li>
+              <li><b>3</b>Finalize com o seu hidratante e, de dia, protetor solar.</li>
             </ol>
           </div>
         </div>
@@ -135,9 +179,12 @@
         <div class="stage">
           <div class="col">
             <div class="card reveal">
-              <p class="eyebrow">Jewel Sciences</p>
+              <div class="card-head">
+                <img class="card-mark" src="brand/mark.svg" alt="" width="44" height="41" />
+                <p class="eyebrow">Jewel Sciences</p>
+              </div>
               <h2 class="display">GHK-Cu</h2>
-              <p class="card-sub">Sérum Facial · 30 ml</p>
+              <p class="card-sub">Sérum facial · 30 ml</p>
               <p class="card-tagline">Ciência. Regeneração. Beleza real.</p>
               <p class="price-line">
                 <strong class="price">R$ 119,90</strong>
@@ -152,11 +199,14 @@
                     +
                   </button>
                 </div>
-                <a class="btn" id="buy-link" data-checkout href="https://checkout.naxe.com.br/checkout?offers=Jdgx8s-1"
-                  >Comprar</a
+                <a class="btn btn-aqua" id="buy-link" data-checkout href="https://checkout.naxe.com.br/checkout?offers=Jdgx8s-1"
+                  >Comprar<span class="wide">&nbsp;agora</span></a
                 >
               </div>
-              <p class="fine">Frete e prazo calculados no checkout. Pagamento seguro pela Naxe.</p>
+              <p class="fine">
+                <svg class="lock" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2h.5A1.5 1.5 0 0 1 13.5 8.5v5A1.5 1.5 0 0 1 12 15H4a1.5 1.5 0 0 1-1.5-1.5v-5A1.5 1.5 0 0 1 4 7h.5Zm1.5 0h4V5a2 2 0 1 0-4 0v2Z"/></svg>
+                Frete e prazo calculados no checkout. Pagamento seguro pela Naxe.
+              </p>
             </div>
           </div>
         </div>
@@ -165,10 +215,15 @@
 
     <footer class="foot">
       <div class="foot-inner">
-        <b class="foot-brand">Jewel Sciences</b>
-        <p>Sérum Facial GHK-Cu · 30 ml</p>
-        <p class="foot-pay">Pagamento seguro pela Naxe</p>
-        <p class="fine">© 2026 Jewel Sciences Cosméticos. Todos os direitos reservados.</p>
+        <img class="foot-logo" src="brand/logo-light.svg" alt="Jewel Sciences Cosmetics" width="160" height="130" loading="lazy" />
+        <div class="foot-text">
+          <p class="foot-product">Sérum Facial GHK-Cu · 30 ml</p>
+          <p class="foot-pay">
+            <svg class="lock" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2h.5A1.5 1.5 0 0 1 13.5 8.5v5A1.5 1.5 0 0 1 12 15H4a1.5 1.5 0 0 1-1.5-1.5v-5A1.5 1.5 0 0 1 4 7h.5Zm1.5 0h4V5a2 2 0 1 0-4 0v2Z"/></svg>
+            Pagamento seguro pela Naxe
+          </p>
+          <p class="fine">© 2026 Jewel Sciences Cosméticos. Todos os direitos reservados.</p>
+        </div>
       </div>
     </footer>
 

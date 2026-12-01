@@ -82,6 +82,27 @@ where `N` is the quantity. The hero button takes 1 unit; the buy card has a 1–
 and credits affiliates. The price on the page (R$ 119,90) is static copy — the checkout/API is the source of truth for
 what is charged; update the page when the offer price changes (hero button, buy card, `og:description`).
 
+## Look (redesign of 01/12/2026)
+
+The first version (pearl + Cormorant serif) was judged too plain and delicate by the client's side; the redesign takes
+the colours of the client's own campaign art (deep petrol blue, the serum's aqua glow, the logo's gold) and stays on the
+same film:
+
+- Type: **Unbounded** 800/900 for titles, numbers and prices (natively wide, no width axis needed) and **Archivo**
+  400/500/700 for text. Both are self-hosted in `public/fonts/` as **static** files cut from the Google Fonts variable
+  fonts with fontTools (`instancer`): Playwright's WebKit build ignored the variation axes (wide advances with narrow
+  glyphs, every weight drawn at the default), so nothing on the page relies on variable-font support. OFL notes in
+  `public/fonts/LICENSE.md`.
+- Strong blocks over the light film: dark nav pill with the brand wordmark, a dark brand band (`.manifesto`) with an aqua
+  marquee and the client's three campaign images (`public/campaign/`, 4:5 crops of the catalog art), a dark buy card with
+  an aqua button and a dark footer with the full logo.
+- The band works like DIVINE's notes band: `data-key="3"` repeats the next scene's key, so the film holds K3 under it.
+  On phones the three images become a swipe carousel (`scroll-snap`).
+- `#film` gets `filter: saturate(1.22)` for a stronger blue/aqua without touching the whites (so the pearl still matches
+  the page background).
+- Brand files in `public/brand/` come from the client's logo PDF (`page.get_svg_image()` in PyMuPDF): the gold drop is a
+  raster clipped by a path in the PDF, redrawn here as the same path with a gold gradient.
+
 ## Icons
 
 `public/favicon.svg` is the tab icon (the brand's gold drop on the bottle's black); `favicon.ico` (32 + 16 px) and

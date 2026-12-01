@@ -1,20 +1,63 @@
+/* Fontes servidas pelo próprio site, um arquivo por peso (ver public/fonts/LICENSE.md). */
+@font-face {
+  font-family: "Archivo";
+  src: url("/fonts/archivo-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Archivo";
+  src: url("/fonts/archivo-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Archivo";
+  src: url("/fonts/archivo-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Unbounded";
+  src: url("/fonts/unbounded-800.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Unbounded";
+  src: url("/fonts/unbounded-900.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  /* Tema claro e frio (pérola + grafite), no clima do filme: fundo luminoso, frasco preto e
-     cromado. --gold é o dourado da logo já fechado para texto (legível no pérola); --gold-hi é
-     o de brilho. Os botões são pretos como o frasco. */
+  /* Tema "forte", nas cores da campanha da cliente: azul-petróleo profundo, brilho aqua do
+     sérum e o dourado da logo. O filme continua claro (pérola), então o contraste vem dos
+     blocos escuros (barra, faixa da marca, cartão de compra, rodapé) e da tipografia pesada.
+     --teal é o aqua já fechado para texto sobre o pérola (5:1); --aqua e --gold só sobre o escuro. */
   --bg: #f3f5f7;
   --scrim: 243, 245, 247;
-  --ink: #16181d;
-  --muted: #5d6470;
-  --gold: #8a6a2f;
-  --gold-hi: #c9a968;
-  --btn-a: #343842;
-  --btn-b: #0d0e11;
-  --btn-ink: #ffffff;
-  --line: rgba(22, 24, 29, 0.12);
-  --glass: rgba(248, 250, 252, 0.66);
-  --serif: "Cormorant Garamond", "Times New Roman", serif;
-  --sans: "Manrope", system-ui, sans-serif;
+  --ink: #071c27;
+  --muted: #46525d;
+  --navy: #061821;
+  --navy-2: #0b2a3a;
+  --teal: #08718b;
+  --aqua: #5fdcf2;
+  --aqua-2: #1fb3d6;
+  --gold: #d4b06a;
+  --line: rgba(7, 28, 39, 0.14);
+  --line-dark: rgba(255, 255, 255, 0.14);
+  --font: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --display: "Unbounded", "Archivo", "Arial Black", sans-serif;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -31,9 +74,9 @@ html {
 body {
   background: var(--bg);
   color: var(--ink);
-  font-family: var(--sans);
+  font-family: var(--font);
   font-size: 1.0625rem;
-  line-height: 1.65;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -42,8 +85,15 @@ a {
   text-decoration: none;
 }
 
+img {
+  display: block;
+  max-width: 100%;
+}
+
 /* ── filme ─────────────────────────────────────────────────────────────── */
 
+/* Um pouco mais de cor no filme (o azul das cáusticas e o aqua do sérum), sem mexer nos
+   brancos: saturate não altera cinzas, então o pérola continua igual ao fundo da página. */
 #film {
   position: fixed;
   inset: 0;
@@ -53,6 +103,7 @@ a {
   z-index: 0;
   background: var(--bg);
   pointer-events: none;
+  filter: saturate(1.22);
 }
 
 /* Faixa pérola à esquerda: o texto escuro fica legível sobre os reflexos de luz do filme. */
@@ -63,9 +114,9 @@ a {
   pointer-events: none;
   background: linear-gradient(
     90deg,
-    rgba(var(--scrim), 0.8) 0%,
-    rgba(var(--scrim), 0.6) 34%,
-    rgba(var(--scrim), 0.18) 58%,
+    rgba(var(--scrim), 0.86) 0%,
+    rgba(var(--scrim), 0.66) 34%,
+    rgba(var(--scrim), 0.2) 58%,
     rgba(var(--scrim), 0) 74%
   );
 }
@@ -75,11 +126,11 @@ a {
   top: 0;
   left: 0;
   width: 100%;
-  height: 2px;
+  height: 3px;
   z-index: 50;
   transform: scaleX(0);
   transform-origin: 0 50%;
-  background: linear-gradient(90deg, var(--gold), var(--gold-hi));
+  background: linear-gradient(90deg, var(--aqua-2), var(--aqua), var(--gold));
 }
 
 .veil {
@@ -89,8 +140,11 @@ a {
   display: grid;
   place-content: center;
   justify-items: center;
-  gap: 1.4rem;
-  background: var(--bg);
+  gap: 1.2rem;
+  background:
+    radial-gradient(40rem 26rem at 50% 40%, rgba(31, 179, 214, 0.22), transparent 70%),
+    var(--navy);
+  color: #fff;
   transition:
     opacity 0.6s var(--ease),
     visibility 0.6s;
@@ -101,35 +155,42 @@ a {
   visibility: hidden;
 }
 
+.veil-mark {
+  width: 72px;
+  height: auto;
+}
+
 .veil b {
-  font-family: var(--serif);
-  font-weight: 500;
-  font-size: 2.4rem;
-  letter-spacing: 0.06em;
-  color: var(--gold);
+  font-weight: 800;
+  font-family: var(--display);
+  font-size: 2.2rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
 }
 
 .veil-track {
-  width: min(200px, 50vw);
-  height: 2px;
-  background: var(--line);
+  width: min(220px, 55vw);
+  height: 3px;
+  border-radius: 3px;
+  background: var(--line-dark);
   overflow: hidden;
 }
 
 .veil-track i {
   display: block;
   height: 100%;
-  background: var(--gold);
+  background: linear-gradient(90deg, var(--aqua-2), var(--aqua));
   transform: scaleX(0);
   transform-origin: 0 50%;
   transition: transform 0.4s var(--ease);
 }
 
 .veil small {
-  font-size: 0.75rem;
-  letter-spacing: 0.32em;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.34em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.6);
 }
 
 /* ── navegação ─────────────────────────────────────────────────────────── */
@@ -146,23 +207,21 @@ a {
 .pill {
   display: flex;
   align-items: center;
-  gap: 1.6rem;
+  gap: 1.7rem;
   padding: 0.45rem 0.45rem 0.45rem 1.4rem;
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-dark);
   border-radius: 100px;
-  background: var(--glass);
-  backdrop-filter: blur(18px) saturate(1.2);
-  font-size: 0.875rem;
+  background: rgba(6, 24, 33, 0.8);
+  backdrop-filter: blur(18px) saturate(1.3);
+  box-shadow: 0 18px 40px -22px rgba(6, 24, 33, 0.7);
+  font-size: 0.84rem;
   font-weight: 500;
+  color: #fff;
 }
 
-.pill .brand {
-  font-family: var(--serif);
-  font-weight: 600;
-  font-size: 1.1rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--gold);
+.pill .brand img {
+  width: 122px;
+  height: auto;
 }
 
 .pill a {
@@ -170,20 +229,23 @@ a {
 }
 
 .pill .link {
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.72);
   transition: color 0.3s;
 }
 
 .pill .link:hover {
-  color: var(--ink);
+  color: var(--aqua);
 }
 
 .pill .cta {
-  padding: 0.55rem 1.1rem;
+  padding: 0.6rem 1.15rem;
   border-radius: 100px;
-  background: linear-gradient(100deg, var(--btn-a), var(--btn-b));
-  color: var(--btn-ink);
-  font-weight: 600;
+  background: linear-gradient(120deg, var(--aqua), var(--aqua-2));
+  color: var(--navy);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
 }
 
 /* ── cenas ─────────────────────────────────────────────────────────────── */
@@ -199,7 +261,7 @@ main,
   padding: 0 clamp(1.5rem, 6vw, 6rem);
 }
 
-/* Cena mais alta = trecho do filme mais lento (o selo saindo em câmera lenta). */
+/* Cena mais alta = trecho do filme mais lento (a gota caindo em câmera lenta). */
 .scene.tall {
   min-height: 220svh;
 }
@@ -223,68 +285,90 @@ main,
 }
 
 .col {
-  max-width: 32rem;
+  max-width: 34rem;
 }
 
 .eyebrow {
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.3em;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.26em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--teal);
   margin-bottom: 1rem;
 }
 
+/* Número da cena: pílula escura com o algarismo em aqua. */
+.eyebrow b {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.3rem;
+  height: 1.55rem;
+  padding: 0 0.5rem;
+  border-radius: 100px;
+  background: var(--navy);
+  color: var(--aqua);
+  letter-spacing: 0.08em;
+  font-weight: 700;
+}
+
 .title {
-  font-family: var(--serif);
-  font-weight: 500;
-  font-size: clamp(4rem, 9.5vw, 8.4rem);
+  font-weight: 900;
+  font-family: var(--display);
+  font-size: clamp(3.4rem, 7.2vw, 7rem);
   line-height: 0.95;
-  letter-spacing: 0.01em;
-  margin-bottom: 1.2rem;
-  background: linear-gradient(180deg, #4a505c, var(--ink) 70%);
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  margin: 0 0 1.1rem -0.04em;
+  padding-bottom: 0.06em;
+  background: linear-gradient(100deg, var(--navy) 0%, var(--navy-2) 45%, #0a86a6 82%, var(--aqua-2) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* "Sérum Facial" sob o título, como no rótulo do frasco: caixa alta espaçada e um traço curto. */
-.kind {
+/* Lema da cliente sob o título, com as estrelinhas douradas da arte do catálogo. */
+.tagline {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.9rem;
-  margin: 0 0 1.5rem;
-  font-size: clamp(0.85rem, 1.5vw, 1.15rem);
-  font-weight: 500;
-  letter-spacing: 0.42em;
+  gap: 0.35rem 0.7rem;
+  margin: 0 0 1.4rem;
+  font-size: clamp(0.78rem, 1.15vw, 0.95rem);
+  font-weight: 700;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--ink);
 }
 
-.kind::before {
-  content: "";
-  flex: none;
-  width: 2.6rem;
-  height: 1px;
-  background: var(--gold-hi);
+.tagline i {
+  font-style: normal;
+  font-size: 0.8em;
+  color: #b88c35;
 }
 
 .lead {
-  font-size: 1.2rem;
+  font-size: 1.18rem;
   max-width: 26em;
+  color: var(--ink);
 }
 
 .display {
-  font-family: var(--serif);
-  font-weight: 500;
-  font-size: clamp(2.2rem, 3.8vw, 3.6rem);
-  line-height: 1.06;
-  margin-bottom: 1.2rem;
+  font-weight: 800;
+  font-family: var(--display);
+  font-size: clamp(1.75rem, 2.7vw, 2.6rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin-bottom: 1.1rem;
+  color: var(--ink);
 }
 
 .body {
   color: var(--ink);
-  opacity: 0.88;
+  opacity: 0.9;
   max-width: 28em;
 }
 
@@ -299,31 +383,51 @@ main,
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 52px;
-  padding: 0 1.8rem;
+  min-height: 54px;
+  padding: 0 1.9rem;
   border-radius: 100px;
-  background: linear-gradient(100deg, var(--btn-a), var(--btn-b) 70%);
-  color: var(--btn-ink);
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  box-shadow: 0 14px 34px -16px rgba(13, 14, 17, 0.6);
+  background: linear-gradient(120deg, var(--navy-2), var(--navy) 70%);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.92rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow:
+    inset 0 0 0 1px rgba(95, 220, 242, 0.35),
+    0 16px 36px -16px rgba(8, 113, 139, 0.75);
   transition:
     transform 0.2s,
     box-shadow 0.3s;
 }
 
 .btn:hover {
-  box-shadow: 0 18px 42px -14px rgba(13, 14, 17, 0.75);
+  box-shadow:
+    inset 0 0 0 1px rgba(95, 220, 242, 0.7),
+    0 20px 44px -14px rgba(31, 179, 214, 0.8);
 }
 
 .btn:active {
   transform: translateY(1px);
 }
 
+/* Botão sobre fundo escuro (cartão de compra): aqua cheio com texto azul-petróleo. */
+.btn-aqua {
+  background: linear-gradient(120deg, var(--aqua), var(--aqua-2));
+  color: var(--navy);
+  box-shadow: 0 16px 40px -14px rgba(31, 179, 214, 0.75);
+}
+
+.btn-aqua:hover {
+  box-shadow: 0 20px 48px -12px rgba(95, 220, 242, 0.9);
+}
+
 .ghost {
-  padding-bottom: 2px;
-  border-bottom: 1px solid var(--gold);
-  font-weight: 500;
+  padding-bottom: 3px;
+  border-bottom: 2px solid var(--teal);
+  font-weight: 700;
+  font-size: 0.86rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .scroll-hint {
@@ -333,7 +437,8 @@ main,
   display: flex;
   align-items: center;
   gap: 0.8rem;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
+  font-weight: 700;
   letter-spacing: 0.3em;
   text-transform: uppercase;
   color: var(--muted);
@@ -341,9 +446,9 @@ main,
 }
 
 .scroll-hint i {
-  width: 1px;
+  width: 2px;
   height: 34px;
-  background: linear-gradient(var(--gold), transparent);
+  background: linear-gradient(var(--teal), transparent);
   animation: hint 2.2s var(--ease) infinite;
 }
 
@@ -372,46 +477,216 @@ body.scrolled .scroll-hint {
 .steps {
   list-style: none;
   margin-top: 0.6rem;
-  border-top: 1px solid var(--line);
+  border-top: 2px solid var(--ink);
 }
 
 .steps li {
   display: grid;
   grid-template-columns: 2.6rem 1fr;
   align-items: baseline;
-  padding: 0.9rem 0;
+  padding: 0.85rem 0;
   border-bottom: 1px solid var(--line);
 }
 
 .steps b {
-  font-family: var(--serif);
-  font-weight: 500;
-  color: var(--gold);
+  font-weight: 900;
+  font-family: var(--display);
+  font-size: 1.15rem;
+  color: var(--teal);
+}
+
+/* ── assinatura da marca (faixa escura com as artes da campanha) ───────── */
+
+.manifesto {
+  position: relative;
+  z-index: 3;
+  overflow: hidden;
+  background:
+    radial-gradient(60rem 34rem at 88% 8%, rgba(31, 179, 214, 0.22), transparent 62%),
+    radial-gradient(46rem 30rem at 4% 96%, rgba(212, 176, 106, 0.14), transparent 60%),
+    var(--navy);
+  color: #fff;
+}
+
+.marquee {
+  overflow: hidden;
+  background: linear-gradient(90deg, var(--aqua), var(--aqua-2));
+  color: var(--navy);
+  border-block: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+  width: max-content;
+  padding: 0.95rem 0;
+  font-size: clamp(0.92rem, 1.3vw, 1.15rem);
+  font-weight: 900;
+  font-family: var(--display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  animation: marquee 32s linear infinite;
+}
+
+.marquee-track i {
+  font-style: normal;
+  font-size: 0.75em;
+  color: var(--navy-2);
+  opacity: 0.7;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.manifesto-inner {
+  max-width: 78rem;
+  margin: 0 auto;
+  padding: clamp(4.5rem, 9vw, 8rem) clamp(1.5rem, 6vw, 6rem) clamp(4rem, 8vw, 7rem);
+}
+
+.manifesto-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  gap: 1rem 4rem;
+  align-items: end;
+  margin-bottom: clamp(2.8rem, 6vw, 4.5rem);
+}
+
+.manifesto-head .eyebrow {
+  grid-column: 1 / -1;
+  color: var(--aqua);
+}
+
+.manifesto-title {
+  font-weight: 900;
+  font-family: var(--display);
+  font-size: clamp(2.2rem, 4.3vw, 4.3rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.manifesto-title em {
+  font-style: normal;
+  background: linear-gradient(100deg, var(--aqua) 10%, #a8f0fb 45%, var(--gold) 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.manifesto-lead {
+  max-width: 26em;
+  font-size: 1.12rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.pillars {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.2rem, 2.4vw, 2rem);
+}
+
+.pillar figure {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid var(--line-dark);
+  box-shadow: 0 30px 60px -34px rgba(0, 0, 0, 0.8);
+}
+
+.pillar figure::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(6, 24, 33, 0.55));
+}
+
+.pillar img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.pillar-n {
+  margin-top: 1.3rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--aqua);
+}
+
+.pillar h3 {
+  margin: 0.25rem 0 0.5rem;
+  font-weight: 900;
+  font-family: var(--display);
+  font-size: clamp(1.05rem, 1.45vw, 1.35rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.pillar p:last-child {
+  color: rgba(255, 255, 255, 0.74);
+  font-size: 0.98rem;
 }
 
 /* ── compra ────────────────────────────────────────────────────────────── */
 
 .card {
-  padding: 1.9rem 2rem;
-  border: 1px solid rgba(138, 106, 47, 0.24);
-  border-radius: 18px;
-  background: var(--glass);
+  padding: 2rem 2.1rem;
+  border: 1px solid rgba(95, 220, 242, 0.28);
+  border-radius: 22px;
+  background:
+    radial-gradient(26rem 14rem at 100% 0%, rgba(31, 179, 214, 0.24), transparent 70%),
+    linear-gradient(165deg, rgba(11, 42, 58, 0.96), rgba(6, 24, 33, 0.97));
   backdrop-filter: blur(20px) saturate(1.2);
+  box-shadow: 0 40px 80px -36px rgba(6, 24, 33, 0.85);
+  color: #fff;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.card-mark {
+  width: 36px;
+  height: auto;
+}
+
+.card .eyebrow {
+  margin: 0;
+  color: var(--aqua);
 }
 
 .card .display {
-  letter-spacing: 0.08em;
-  margin-bottom: 0.3rem;
+  margin: 0.9rem 0 0.25rem;
+  font-weight: 900;
+  font-family: var(--display);
+  font-size: clamp(2rem, 2.9vw, 2.6rem);
+  letter-spacing: -0.02em;
+  color: #fff;
+  text-transform: none;
 }
 
 .card-sub {
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.7);
 }
 
 .card-tagline {
-  margin-top: 0.6rem;
-  font-family: var(--serif);
-  font-size: 1.05rem;
+  margin-top: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   color: var(--gold);
 }
 
@@ -424,11 +699,12 @@ body.scrolled .scroll-hint {
 }
 
 .price {
-  font-family: var(--serif);
-  font-weight: 500;
-  font-size: 2.6rem;
-  line-height: 1.1;
-  color: var(--ink);
+  font-weight: 900;
+  font-family: var(--display);
+  font-size: 2.4rem;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #fff;
 }
 
 .buy-row {
@@ -445,17 +721,17 @@ body.scrolled .scroll-hint {
 .qty {
   display: inline-flex;
   align-items: center;
-  border: 1px solid var(--line);
+  border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 100px;
-  background: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.06);
 }
 
 .qty-btn {
   width: 44px;
-  height: 50px;
+  height: 52px;
   border: 0;
   background: none;
-  color: var(--ink);
+  color: #fff;
   font: inherit;
   font-size: 1.25rem;
   cursor: pointer;
@@ -469,47 +745,65 @@ body.scrolled .scroll-hint {
 .qty-value {
   min-width: 1.4rem;
   text-align: center;
-  font-weight: 600;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
 .fine {
   margin-top: 1rem;
   font-size: 0.8rem;
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.lock {
+  display: inline-block;
+  vertical-align: -2px;
+  margin-right: 0.25rem;
+  color: var(--aqua);
 }
 
 /* ── rodapé ────────────────────────────────────────────────────────────── */
 
 .foot {
-  padding: 6rem clamp(1.5rem, 6vw, 6rem) 3rem;
-  background: linear-gradient(transparent, var(--bg) 40%);
+  padding: 7rem clamp(1.5rem, 6vw, 6rem) 3rem;
+  background: linear-gradient(180deg, rgba(6, 24, 33, 0) 0, var(--navy) 6rem);
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .foot-inner {
-  border-top: 1px solid var(--line);
-  padding-top: 2rem;
-  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  max-width: 78rem;
+  margin: 0 auto;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--line-dark);
+}
+
+.foot-logo {
+  width: 160px;
+  height: auto;
+  flex: none;
+}
+
+.foot-product {
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
 }
 
 .foot-pay {
-  margin-top: 0.8rem;
+  margin-top: 0.5rem;
   font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.22em;
+  font-weight: 700;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--ink);
+  color: var(--aqua);
 }
 
-.foot-brand {
-  display: block;
-  font-family: var(--serif);
-  font-weight: 500;
-  font-size: 1.4rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ink);
-  margin-bottom: 0.4rem;
+.foot .fine {
+  margin-top: 0.8rem;
 }
 
 /* ── entrada dos textos ────────────────────────────────────────────────── */
@@ -539,6 +833,13 @@ body.ready .hero .reveal {
 }
 .hero .reveal:nth-child(5) {
   transition-delay: 0.32s;
+}
+
+.pillar.reveal:nth-child(2) {
+  transition-delay: 0.1s;
+}
+.pillar.reveal:nth-child(3) {
+  transition-delay: 0.2s;
 }
 
 /* ── tela em pé (celular) ──────────────────────────────────────────────── */
@@ -584,6 +885,11 @@ body.ready .hero .reveal {
     background: linear-gradient(180deg, rgba(var(--scrim), 0) 0, rgba(var(--scrim), 0.9) 1.25rem, rgba(var(--scrim), 0.9) 100%);
   }
 
+  /* O cartão de compra é escuro e opaco: dispensa o véu. */
+  .buy .col::before {
+    display: none;
+  }
+
   .pill {
     gap: 1rem;
     padding-left: 1.1rem;
@@ -593,6 +899,10 @@ body.ready .hero .reveal {
     display: none;
   }
 
+  .pill .brand img {
+    width: 112px;
+  }
+
   /* O frasco ocupa a metade de cima do filme vertical; o texto do topo precisa caber na de
      baixo mesmo num iPhone com as barras do Safari (~660 px visíveis). */
   .eyebrow {
@@ -600,13 +910,15 @@ body.ready .hero .reveal {
   }
 
   .title {
-    font-size: clamp(3.2rem, 17vw, 4.6rem);
-    margin-bottom: 0.8rem;
+    font-size: clamp(2.6rem, 14.2vw, 4rem);
+    margin-bottom: 0.7rem;
   }
 
-  .kind {
-    margin-bottom: 0.9rem;
-    font-size: 0.8rem;
+  .tagline {
+    margin-bottom: 0.8rem;
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+    gap: 0.3rem 0.5rem;
   }
 
   .lead {
@@ -619,23 +931,77 @@ body.ready .hero .reveal {
   }
 
   .actions {
-    margin-top: 1.2rem;
+    margin-top: 1.1rem;
+    gap: 1.2rem;
+  }
+
+  .btn {
+    padding: 0 1.4rem;
+    font-size: 0.86rem;
   }
 
   .display {
-    margin-bottom: 0.8rem;
+    font-size: clamp(1.35rem, 6.6vw, 1.85rem);
+    margin-bottom: 0.7rem;
   }
 
   .scroll-hint {
     display: none;
   }
 
+  .manifesto-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* "REGENERAÇÃO." é a palavra mais longa: o tamanho é o que cabe numa tela de 360 px. */
+  .manifesto-title {
+    font-size: clamp(1.55rem, 7.3vw, 2.5rem);
+  }
+
+  .manifesto-lead {
+    font-size: 1rem;
+  }
+
+  /* No celular as três artes viram um carrossel de arrastar para o lado. */
+  .pillars {
+    display: flex;
+    gap: 1rem;
+    margin: 0 -1.5rem;
+    padding: 0 1.5rem 0.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .pillars::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pillar {
+    flex: 0 0 78%;
+    scroll-snap-align: start;
+  }
+
   .card {
     padding: 1.25rem 1.35rem;
   }
 
-  .card .eyebrow {
-    margin-bottom: 0.3rem;
+  .card .display {
+    margin-top: 0.6rem;
+    font-size: 1.9rem;
+  }
+
+  .card-tagline {
+    letter-spacing: 0.1em;
+    font-size: 0.7rem;
+  }
+
+  .buy-row .btn {
+    padding: 0 1rem;
+  }
+
+  .btn .wide {
+    display: none;
   }
 
   .card-tagline {
@@ -647,7 +1013,7 @@ body.ready .hero .reveal {
   }
 
   .price {
-    font-size: 2.2rem;
+    font-size: 2rem;
   }
 
   .buy-row {
@@ -656,6 +1022,16 @@ body.ready .hero .reveal {
 
   .fine {
     margin-top: 0.7rem;
+  }
+
+  .foot-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.6rem;
+  }
+
+  .foot-logo {
+    width: 132px;
   }
 }
 
@@ -666,7 +1042,8 @@ body.ready .hero .reveal {
     transition: none;
   }
 
-  .scroll-hint i {
+  .scroll-hint i,
+  .marquee-track {
     animation: none;
   }
 }
