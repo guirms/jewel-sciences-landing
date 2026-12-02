@@ -31,9 +31,17 @@ keyframe (`keys`). Needs Python with PyAV, Pillow, NumPy and imageio-ffmpeg. Opt
   edge of the screen, so 0.8% is cut from every edge.
 - `--width` — the clips are Flow's 1080p upscale of a 720p generation; frames are stored a bit smaller to keep each
   film around 30 MB.
-- `--zoom 2:8,22,40,60:1.07` (16:9 only) — in clip 2 a fingertip touches the cap at the very top of the frame for about
+- `--zoom 2:6,20,44,64:1.07` (16:9 only) — in clip 2 a fingertip touches the cap at the very top of the frame for about
   half a second, despite "no hands" in the prompt. A 7% zoom anchored at the bottom of the frame takes it out of view
   while the camera is pulling back anyway.
+- `--last-clip-end 179` (16:9 only) — in the last clip Veo turns the bottle transparent over its final frames, and the
+  film rests on the last frame, so the clip ends at frame 179.
+- `--cut 5:5,76,20` (9:16 only) — the vertical clip 5 has a splash with no cause between frames 5 and 75. The cut holds
+  frame 4 and dissolves over 20 frames into frame 76 onwards, instead of paying for another generation.
+- `--end-label scripts/end-label-*.json` — the label's fine print ("Ativo que auxilia na / luminosidade da pele") comes
+  out scrambled at this size; the script redraws those two lines on a copy of the last frame and appends `--end-hold`
+  (10) frames dissolving into it, with the angle, size and centres measured on that frame. Re-measure when the last
+  clip changes.
 - `--mp4 path` also writes the same frames as a silent 24 fps H.264 video (into `../../scopes/…/export/`), so the
   standalone videos and the page always share one sequence.
 - `--debug-dir` saves a strip of every seam to check by eye.
@@ -42,6 +50,12 @@ keyframe (`keys`). Needs Python with PyAV, Pillow, NumPy and imageio-ffmpeg. Opt
 seam the script searches the last/first `--junction` frames (48) for the most similar pair, drops what lies beyond it
 and dissolves `--dissolve` frames (8) around the cut. Never cut on the keyframe image.
 
+**Liquid serum (02/12/2026).** The first film showed the serum as a thick gel on the floor in clips 4 and 5; the real
+product is thinner, and the gel looked off. Both clips were regenerated in each orientation from new keyframes with a
+thin puddle (Veo 3.1 Lite, first + last frame, then Flow's 1080p upscale). The gel clips are kept next to the new ones
+in `../../scopes/…/clips-1080/gel-2026-11-27/` and `clips-vertical-1080/gel-2026-11-27/`; prompts and rejected takes
+are in the scope notes.
+
 ## How the scroll maps to the film
 
 - Every scene in `index.html` has `data-key="k"`: when its top reaches the top of the viewport, the film is at
@@ -49,7 +63,7 @@ and dissolves `--dissolve` frames (8) around the cut. Never cut on the keyframe 
   of film (`.scene` = 170svh, `.scene.tall` = 220svh — the slow-motion drop).
 - `.stage` is sticky, so a scene's text stays on screen while its part of the film plays.
 - Scenes: hero K0 (closed bottle) → O frasco K1 (close-up) → O ativo K2 (dropper out, drop forming) → Textura K3 (the
-  bead on the floor) → Como usar K4 (the swatch) → Comprar K5 (flat lay, rest frame).
+  bead on the floor) → Como usar K4 (the serum spread into a thin puddle) → Comprar K5 (flat lay, rest frame).
 - Screens taller than wide (`max-aspect-ratio: 85/100`, the same cut as the phone layout in the CSS) load the vertical
   film; the rest load the horizontal one. The choice is made once, on load.
 - `LANDSCAPE_FOCUS` / `PORTRAIT_FOCUS` in `src/main.js` are the product's horizontal centre in each keyframe, measured on

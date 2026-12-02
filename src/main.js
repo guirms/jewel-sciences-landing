@@ -35,8 +35,8 @@ const BASE_LIFT = 0;
 const PORTRAIT_BOTTLE = { top: 0.125, bottom: 0.52 };
 const LIFT_GAP = 12;
 
-const LANDSCAPE_FOCUS = [0.67, 0.69, 0.64, 0.68, 0.57, 0.63];
-const PORTRAIT_FOCUS = [0.5, 0.5, 0.47, 0.6, 0.55, 0.5];
+const LANDSCAPE_FOCUS = [0.67, 0.69, 0.64, 0.68, 0.63, 0.63];
+const PORTRAIT_FOCUS = [0.5, 0.5, 0.47, 0.6, 0.5, 0.57];
 // "Como usar" e o cartão de compra são os blocos mais altos: ali o quadro sobe um pouco para a
 // amostra e o rótulo do frasco não ficarem atrás do texto.
 const PORTRAIT_LIFT = [BASE_LIFT, BASE_LIFT, BASE_LIFT, 0, 0.06, 0.05];

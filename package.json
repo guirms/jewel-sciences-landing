@@ -7,9 +7,9 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "frames": "python -I scripts/extract_frames.py ../../scopes/serum-ghk-cu-scroll-landing/clips-1080 --trim 0.008 --zoom 2:6,20,44,64:1.07 --end-label scripts/end-label-landscape.json --width 1600",
-    "frames:portrait": "python -I scripts/extract_frames.py ../../scopes/serum-ghk-cu-scroll-landing/clips-vertical-1080 --trim 0.008 --end-label scripts/end-label-portrait.json --width 900 --quality 75 --out public/frames-portrait --manifest src/film-manifest-portrait.json",
-    "export": "python -I scripts/extract_frames.py ../../scopes/serum-ghk-cu-scroll-landing/clips-1080 --trim 0.008 --zoom 2:6,20,44,64:1.07 --end-label scripts/end-label-landscape.json --mp4-only --mp4 ../../scopes/serum-ghk-cu-scroll-landing/export/serum-ghk-cu-film-16x9.mp4 && python -I scripts/extract_frames.py ../../scopes/serum-ghk-cu-scroll-landing/clips-vertical-1080 --trim 0.008 --end-label scripts/end-label-portrait.json --mp4-only --mp4 ../../scopes/serum-ghk-cu-scroll-landing/export/serum-ghk-cu-film-9x16.mp4"
+    "frames": "python -I scripts/extract_frames.py ../../scopes/serum-ghk-cu-scroll-landing/clips-1080 --trim 0.008 --zoom 2:6,20,44,64:1.07 --last-clip-end 179 --end-label scripts/end-label-landscape.json --width 1600",
+    "frames:portrait": "python -I scripts/extract_frames.py ../../scopes/serum-ghk-cu-scroll-landing/clips-vertical-1080 --trim 0.008 --cut 5:5,76,20 --end-label scripts/end-label-portrait.json --width 900 --quality 75 --out public/frames-portrait --manifest src/film-manifest-portrait.json",
+    "export": "python -I scripts/extract_frames.py ../../scopes/serum-ghk-cu-scroll-landing/clips-1080 --trim 0.008 --zoom 2:6,20,44,64:1.07 --last-clip-end 179 --end-label scripts/end-label-landscape.json --mp4-only --mp4 ../../scopes/serum-ghk-cu-scroll-landing/export/serum-ghk-cu-film-16x9.mp4 && python -I scripts/extract_frames.py ../../scopes/serum-ghk-cu-scroll-landing/clips-vertical-1080 --trim 0.008 --cut 5:5,76,20 --end-label scripts/end-label-portrait.json --mp4-only --mp4 ../../scopes/serum-ghk-cu-scroll-landing/export/serum-ghk-cu-film-9x16.mp4"
   },
   "devDependencies": {
     "vite": "^7.3.7"

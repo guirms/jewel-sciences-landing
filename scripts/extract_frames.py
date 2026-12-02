@@ -24,6 +24,14 @@ amarra cada seção a um trecho do filme.
 
 --first-clip-start N descarta os N primeiros quadros da primeira cena, para
 quando o começo dela saiu com defeito (o filme passa a abrir no quadro N).
+--last-clip-end N faz o mesmo no fim: a última cena termina no quadro N (exclusive). O Veo às
+vezes "desmancha" o objeto nos últimos quadros (o frasco fica transparente), e é no último
+quadro que o filme descansa.
+
+--cut CENA:A,B,D tira de uma cena os quadros A até B-1 e põe no lugar D quadros de fusão do
+quadro A-1 (parado) para os quadros B, B+1… em movimento; a cena segue de B+D. Serve para pular
+um trecho com defeito no meio de uma cena (um respingo que não faz sentido) sem gastar outra
+geração.
 
 --out e --manifest geram um segundo filme sem mexer no primeiro (o vertical, para
 celular): os quadros vão para outra pasta dentro de public/ e o manifesto aponta para ela.
@@ -111,9 +119,21 @@ def trimmed(image: Image.Image, fraction: float) -> Image.Image:
     return image.resize((w, h), Image.LANCZOS, box=(dx, dy, w - dx, h - dy))
 
 
-def decode(path: Path, curve, width: int | None, ramp, trim: float) -> list[Image.Image]:
+def cut(frames: list[Image.Image], spec: tuple[int, int, int]) -> list[Image.Image]:
+    """Troca frames[a:b] por d quadros de fusão de frames[a-1] (parado) para frames[b:b+d]."""
+    a, b, d = spec
+    if not (0 < a < b and b + d <= len(frames)):
+        raise SystemExit(f"--cut {a},{b},{d} fora da cena ({len(frames)} quadros)")
+    held = frames[a - 1]
+    fused = [blend(held, frames[b + t], (t + 1) / (d + 1)) for t in range(d)]
+    return frames[:a] + fused + frames[b + d :]
+
+
+def decode(path: Path, curve, width: int | None, ramp, trim: float, cut_spec=None) -> list[Image.Image]:
     with av.open(str(path)) as container:
         frames = [frame.to_image() for frame in container.decode(container.streams.video[0])]
+    if cut_spec:
+        frames = cut(frames, cut_spec)
     if trim:
         frames = [trimmed(image, trim) for image in frames]
     if ramp:
@@ -233,6 +253,8 @@ def main() -> None:
     parser.add_argument("clips_dir", nargs="?", type=Path, default=DEFAULT_CLIPS)
     parser.add_argument("--gamma", type=float, default=1.0)
     parser.add_argument("--first-clip-start", type=int, default=0)
+    parser.add_argument("--last-clip-end", type=int, help="a última cena termina neste quadro (exclusive)")
+    parser.add_argument("--cut", action="append", default=[], metavar="CENA:A,B,D")
     parser.add_argument("--out", type=Path, default=OUT_DIR)
     parser.add_argument("--manifest", type=Path, default=MANIFEST)
     parser.add_argument("--extra-key", type=int, action="append", default=[])
@@ -257,6 +279,11 @@ def main() -> None:
         clip_number, points, scale = spec.split(":")
         a, b, c, d = (int(v) for v in points.split(","))
         ramps[int(clip_number)] = (a, b, c, d, float(scale))
+    cuts = {}
+    for spec in args.cut:
+        clip_number, points = spec.split(":")
+        a, b, d = (int(v) for v in points.split(","))
+        cuts[int(clip_number)] = (a, b, d)
     curve = None
     if args.gamma != 1.0:
         curve = [round(255 * (i / 255) ** args.gamma) for i in range(256)] * 3
@@ -294,7 +321,10 @@ def main() -> None:
     pending: list[Image.Image] = []
     hold = args.junction + args.dissolve
     for n, clip in enumerate(clips):
-        frames = decode(clip, curve, args.width, ramps.get(int(clip.stem[1:])), args.trim)
+        number = int(clip.stem[1:])
+        frames = decode(clip, curve, args.width, ramps.get(number), args.trim, cuts.get(number))
+        if n == len(clips) - 1 and args.last_clip_end:
+            frames = frames[: args.last_clip_end]
         if n == 0:
             frames = frames[args.first_clip_start :]
         else:
