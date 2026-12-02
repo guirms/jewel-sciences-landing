@@ -88,11 +88,13 @@ The first version (pearl + Cormorant serif) was judged too plain and delicate by
 the colours of the client's own campaign art (deep petrol blue, the serum's aqua glow, the logo's gold) and stays on the
 same film:
 
-- Type: **Unbounded** 800/900 for titles, numbers and prices (natively wide, no width axis needed) and **Archivo**
-  400/500/700 for text. Both are self-hosted in `public/fonts/` as **static** files cut from the Google Fonts variable
-  fonts with fontTools (`instancer`): Playwright's WebKit build ignored the variation axes (wide advances with narrow
-  glyphs, every weight drawn at the default), so nothing on the page relies on variable-font support. OFL notes in
-  `public/fonts/LICENSE.md`.
+- Type (since 02/12/2026): **Tenor Sans** 400 for titles, numbers and prices and **Manrope** 400/500 for text — a
+  second reviewer found the first redesign's Unbounded 900 too heavy; the choice came from a catalog of six fine faces
+  (see the scope notes). No bold anywhere: labels and buttons are 500 and `font-synthesis: none` stops the browser from
+  faking weights the files don't have. Fonts are self-hosted in `public/fonts/` as **static** files (Manrope weights
+  cut from the Google Fonts variable font with fontTools `instancer`): Playwright's WebKit build ignored variation axes,
+  so nothing on the page relies on variable-font support. OFL notes in `public/fonts/LICENSE.md`. Tenor Sans has no
+  `✦` or `−`; those fall back to the text font.
 - Strong blocks over the light film: dark nav pill with the brand wordmark, a dark brand band (`.manifesto`) with an aqua
   marquee and the client's three campaign images (`public/campaign/`, 4:5 crops of the catalog art), a dark buy card with
   an aqua button and a dark footer with the full logo.
