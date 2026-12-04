@@ -88,9 +88,11 @@ Naxe landing (`app.naxe.com.br`). Every push to `main` runs `.github/workflows/d
 - **`aws` job** — builds with Vite and runs `scripts/deploy.sh`, which uploads `dist/` to the private bucket
   `jewelscosmetics.com.br` and invalidates distribution `E25ABOJU5MN274` (`d3vdco23e28sdi.cloudfront.net`). No AWS key
   is stored in GitHub: the job trades GitHub's OIDC token for the role `jewelscosmetics-deploy`, which only trusts
-  this repo's `production` environment (so the token's `sub` is `repo:guirms/jewel-sciences-landing:environment:production`;
-  the environment only accepts deployments from `main`) and can only write to this bucket and invalidate this
-  distribution. Renaming the environment or dropping it from the job breaks the trust.
+  this repo's `production` environment (the environment only accepts deployments from `main`) and can only write to
+  this bucket and invalidate this distribution. The repo uses GitHub's immutable OIDC subject, so the trusted `sub` is
+  `repo:guirms@85650237/jewel-sciences-landing@1474955012:environment:production` (owner and repo IDs, not just names;
+  `gh api repos/guirms/jewel-sciences-landing/actions/oidc/customization/sub` shows the prefix). Renaming the
+  environment or dropping it from the job breaks the trust.
 - **`pages-redirect` job** — the site lived on GitHub Pages (`guirms.github.io/jewel-sciences-landing`) from 27/11 to
   04/12/2026 and that link was shared, so Pages now serves only `redirect/index.html` (also as `404.html`), which sends
   visitors to the domain with their query string (UTMs, affiliate).
