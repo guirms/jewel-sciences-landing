@@ -122,11 +122,15 @@ The rest of the setup was made by hand with the AWS CLI (commands and IDs in `..
 
 ## Checkout
 
-Buy buttons go to the Naxe checkout (`src/checkout.js`): `https://checkout.naxe.com.br/checkout?offers=Jdgx8s-N`,
+Buy buttons go to the Naxe checkout (`src/checkout.js`): `https://checkout.naxe.com.br/checkout?offers=ywhoEl-N`,
 where `N` is the quantity. The hero button takes 1 unit; the buy card has a 1–5 quantity selector. Campaign params
 (`utm_*`, `gclid`, `fbclid`) and `affiliate` on the landing URL are forwarded, so the checkout records the sale's origin
-and credits affiliates. The price on the page (R$ 119,90) is static copy — the checkout/API is the source of truth for
+and credits affiliates. The price on the page (R$ 279,90) is static copy — the checkout/API is the source of truth for
 what is charged; update the page when the offer price changes (hero button, buy card, `og:description`).
+
+On 04/12/2026 the offer changed from `Jdgx8s` (R$ 119,90), which had stopped loading (empty cart, R$ 0,00), to
+`ywhoEl` (R$ 279,90). Before switching offers, open `?offers=CODE-1` and `?offers=CODE-5` in the checkout: the API
+refuses to load a cart larger than the product's stock, so the selector's maximum must fit in it.
 
 ## Look (redesign of 01/12/2026)
 

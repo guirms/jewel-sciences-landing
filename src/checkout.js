@@ -6,7 +6,7 @@
 // checkout grava as UTMs com o pedido/checkout abandonado e credita o afiliado — sem repassar,
 // toda venda vinda da landing apareceria sem origem.
 const CHECKOUT_URL = "https://checkout.naxe.com.br/checkout";
-const OFFER_CODE = "Jdgx8s";
+const OFFER_CODE = "ywhoEl";
 const FORWARDED_PARAMS = [
   "utm_source",
   "utm_medium",
