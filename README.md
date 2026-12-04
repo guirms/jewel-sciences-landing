@@ -82,11 +82,41 @@ are in the scope notes.
 
 ## Deploy
 
-GitHub Pages, via `.github/workflows/deploy.yml`: every push to `main` builds with Vite and publishes `dist/` at
-**https://serumfacial.vonsher.com.br/** — a `CNAME serumfacial → guirms.github.io` record in the `vonsher.com.br` zone
-(Hostinger) plus the custom domain in the repo's Pages settings (`public/CNAME` documents it; workflow builds read the
-setting, not the file). `base: "./"` in `vite.config.js` keeps every path relative, so the same build works in a
-subfolder or at a domain root.
+**https://jewelscosmetics.com.br/** — S3 + CloudFront in the Naxe AWS account (`us-east-1`), the same setup as the
+Naxe landing (`app.naxe.com.br`). Every push to `main` runs `.github/workflows/deploy.yml`:
+
+- **`aws` job** — builds with Vite and runs `scripts/deploy.sh`, which uploads `dist/` to the private bucket
+  `jewelscosmetics.com.br` and invalidates distribution `E25ABOJU5MN274` (`d3vdco23e28sdi.cloudfront.net`). No AWS key
+  is stored in GitHub: the job trades GitHub's OIDC token for the role `jewelscosmetics-deploy`, which only trusts
+  this repo's `production` environment (so the token's `sub` is `repo:guirms/jewel-sciences-landing:environment:production`;
+  the environment only accepts deployments from `main`) and can only write to this bucket and invalidate this
+  distribution. Renaming the environment or dropping it from the job breaks the trust.
+- **`pages-redirect` job** — the site lived on GitHub Pages (`guirms.github.io/jewel-sciences-landing`) from 27/11 to
+  04/12/2026 and that link was shared, so Pages now serves only `redirect/index.html` (also as `404.html`), which sends
+  visitors to the domain with their query string (UTMs, affiliate).
+
+`scripts/deploy.sh` sets the Content-Type by extension (the response headers policy sends `nosniff`, and the CLI's
+guesses are not reliable on every OS) and fails if `dist/` has an extension it doesn't know. Cache: Vite's hashed
+`assets/` are `immutable` and go first; frames, fonts and images get one hour (they have no hash in the name, so a
+visitor who comes back within the hour after a new film may see old and new frames mixed); `index.html` is `no-cache`
+and goes last; objects no longer in `dist/` are deleted, except old `assets/`. Manual deploy, with credentials for the
+Naxe account in the environment: `S3_BUCKET=jewelscosmetics.com.br DISTRIBUTION_ID=E25ABOJU5MN274 sh scripts/deploy.sh`.
+
+The rest of the setup was made by hand with the AWS CLI (commands and IDs in `../../scopes/…/aws/`):
+
+- DNS: the domain is registered at Registro.br with its name servers pointing to a Route 53 hosted zone
+  (`Z07623983AEO7UZOTFODL`, US$ 0.50/month); apex and `www` are `A`/`AAAA` alias records to the distribution.
+- Certificate: ACM in `us-east-1` for the apex and `www`, validated by DNS (renews by itself while the validation
+  CNAMEs stay in the zone).
+- The distribution reads the bucket through Origin Access Control (the bucket is not public), uses the managed
+  `CachingOptimized` and `SecurityHeadersPolicy` policies, `PriceClass_All` (so Brazil is served from São Paulo/Rio) and
+  answers unknown paths with the page itself and status 404. A CloudFront Function (`jewelscosmetics-www-redirect`)
+  sends `www` to the apex with a 301, keeping the query string.
+- Cost: the film is ~900 files and ~22 MB per visit, so requests dominate. The account's always-free CloudFront tier
+  (1 TB and 10 million requests a month) is shared with the Naxe panel, checkout and landing; past it, South America
+  costs about US$ 0.022 per 10,000 requests plus about US$ 0.11/GB, roughly US$ 4–5 per 1,000 full visits.
+
+`base: "./"` in `vite.config.js` keeps every path relative, so the same build works in a subfolder or at a domain root.
 
 ## Checkout
 

@@ -1,22 +1,27 @@
-name: Deploy to GitHub Pages
+name: Deploy
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
 concurrency:
-  group: pages
-  cancel-in-progress: true
+  group: deploy
+  cancel-in-progress: false
 
 jobs:
-  build:
+  # Site em https://jewelscosmetics.com.br: S3 + CloudFront na conta da Naxe (us-east-1). Sem chave
+  # da AWS guardada: o token OIDC do GitHub vira a role jewelscosmetics-deploy, que só confia no
+  # ambiente "production" deste repo (sub = repo:...:environment:production; o ambiente só aceita a
+  # main) e só escreve no bucket e invalida a distribuição do site. Trocar o nome do ambiente quebra.
+  aws:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    environment:
+      name: production
+      url: https://jewelscosmetics.com.br/
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -25,17 +30,32 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v4
+      - uses: aws-actions/configure-aws-credentials@v6
         with:
-          path: dist
+          role-to-assume: arn:aws:iam::442042521989:role/jewelscosmetics-deploy
+          aws-region: us-east-1
+      - run: sh scripts/deploy.sh
+        env:
+          S3_BUCKET: jewelscosmetics.com.br
+          DISTRIBUTION_ID: E25ABOJU5MN274
 
-  deploy:
-    needs: build
+  # O endereço antigo (guirms.github.io/jewel-sciences-landing, no ar de 27/11 a 04/12/2026) já
+  # foi compartilhado: ali fica só uma página que leva ao domínio novo com a query string.
+  pages-redirect:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v5
+      - run: cp redirect/index.html redirect/404.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: redirect
       - id: deployment
         uses: actions/deploy-pages@v4
