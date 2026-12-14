@@ -13,7 +13,7 @@
     <meta property="og:title" content="Sérum Facial GHK-Cu · Jewel Sciences" />
     <meta
       property="og:description"
-      content="O ativo que auxilia na luminosidade da pele, em um sérum facial de 30 ml. R$ 279,90."
+      content="O ativo que auxilia na luminosidade da pele, em um sérum facial de 30 ml. Com um derma roller de brinde."
     />
     <meta property="og:image" content="https://jewelscosmetics.com.br/og-image.jpg" />
     <meta property="og:url" content="https://jewelscosmetics.com.br/" />
@@ -69,7 +69,7 @@
             </p>
             <div class="actions reveal">
               <a class="btn" data-checkout href="https://checkout.naxe.com.br/checkout?offers=ywhoEl-1"
-                >Comprar · R$ 279,90</a
+                >Comprar<span class="btn-price">&nbsp;·&nbsp;<span data-offer-price></span></span></a
               >
               <a class="ghost" href="#frasco">Descobrir</a>
             </div>
@@ -176,6 +176,38 @@
         </div>
       </section>
 
+      <!--
+        O brinde que a loja manda junto com o sérum. Faixa opaca sem cena própria do filme, igual à
+        da assinatura: a âncora repete a imagem-chave 5 (a do cartão de compra), então o filme chega
+        nela enquanto "Como usar" sobe e fica parado ali enquanto a faixa passa.
+      -->
+      <section class="gift" id="brinde" data-key="5" aria-labelledby="brinde-title">
+        <div class="gift-inner">
+          <figure class="gift-art reveal">
+            <img
+              src="campaign/brinde-derma-roller.webp"
+              width="1200"
+              height="960"
+              alt="Derma roller preto com cilindro de microagulhas"
+              loading="lazy"
+            />
+          </figure>
+          <div class="gift-copy reveal">
+            <p class="eyebrow"><b>✦</b>Brinde</p>
+            <h2 class="gift-title" id="brinde-title">Um derma roller<br /><em>de presente.</em></h2>
+            <p class="gift-lead">
+              Todo pedido do sérum vai com um derma roller de 540 microagulhas, no estojo dele. Um
+              presente da Jewel Sciences para o seu ritual de cuidado.
+            </p>
+            <ul class="gift-facts">
+              <li><b>540</b>microagulhas</li>
+              <li><b>1</b>estojo próprio</li>
+              <li><b>✦</b>junto com o pedido</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
       <section class="scene buy" id="comprar" data-key="5">
         <div class="stage">
           <div class="col">
@@ -184,11 +216,15 @@
                 <img class="card-mark" src="brand/mark.svg" alt="" width="44" height="41" />
                 <p class="eyebrow">Jewel Sciences</p>
               </div>
-              <h2 class="display">GHK-Cu</h2>
+              <h2 class="display" data-offer-name>GHK-Cu</h2>
               <p class="card-sub">Sérum facial · 30 ml</p>
               <p class="card-tagline">Ciência. Regeneração. Beleza real.</p>
               <p class="price-line">
-                <strong class="price">R$ 279,90</strong>
+                <strong class="price" data-offer-price></strong>
+              </p>
+              <p class="card-gift">
+                <img src="campaign/brinde-derma-roller.webp" width="64" height="51" alt="" loading="lazy" />
+                <span><b>Brinde:</b> derma roller de 540 microagulhas</span>
               </p>
               <div class="buy-row">
                 <div class="qty" role="group" aria-label="Quantidade">
@@ -218,7 +254,7 @@
       <div class="foot-inner">
         <img class="foot-logo" src="brand/logo-light.svg" alt="Jewel Sciences Cosmetics" width="160" height="130" loading="lazy" />
         <div class="foot-text">
-          <p class="foot-product">Sérum Facial GHK-Cu · 30 ml</p>
+          <p class="foot-product"><span data-offer-name>Sérum Facial GHK-Cu</span> · 30 ml</p>
           <p class="foot-pay">
             <svg class="lock" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2h.5A1.5 1.5 0 0 1 13.5 8.5v5A1.5 1.5 0 0 1 12 15H4a1.5 1.5 0 0 1-1.5-1.5v-5A1.5 1.5 0 0 1 4 7h.5Zm1.5 0h4V5a2 2 0 1 0-4 0v2Z"/></svg>
             Pagamento seguro pela Naxe

@@ -125,8 +125,29 @@ The rest of the setup was made by hand with the AWS CLI (commands and IDs in `..
 Buy buttons go to the Naxe checkout (`src/checkout.js`): `https://checkout.naxe.com.br/checkout?offers=ywhoEl-N`,
 where `N` is the quantity. The hero button takes 1 unit; the buy card has a 1–5 quantity selector. Campaign params
 (`utm_*`, `gclid`, `fbclid`) and `affiliate` on the landing URL are forwarded, so the checkout records the sale's origin
-and credits affiliates. The price on the page (R$ 279,90) is static copy — the checkout/API is the source of truth for
-what is charged; update the page when the offer price changes (hero button, buy card, `og:description`).
+and credits affiliates.
+
+### Live price and name (since 14/12/2026)
+
+The price and the product name come from the Naxe API when the page opens (`src/offer.js`): the anonymous
+`GET https://api-naxe-production-ed29da775ae2.herokuapp.com/Client/PublicOffer/<OFFER_CODE>` returns
+`{ productName, price }` for an active, standard, non-deleted offer, with any-origin CORS (GET only) and a 60 s cache.
+So a price change in the Naxe panel shows up here without republishing. Elements with `data-offer-price` get the price
+(`R$ 289,90`), elements with `data-offer-name` the product name. `<html data-offer>` is `loading` → `ready` or
+`unavailable`: while loading the card shows an animated placeholder; if the call fails (or takes over 8 s) the price is
+hidden — never a possibly stale number — and the buttons still go to the checkout, which shows the real value. The name
+keeps a fallback text in the HTML. `og:description` has no price on purpose: link previews don't run JS.
+
+Before 14/12 the price was static copy (R$ 279,90) and went stale when the offer changed to R$ 289,90 on 11/12.
+
+## Gift (since 14/12/2026)
+
+The store ships a derma roller (540 microneedles, in its own case) with every order. It has its own light band between
+"Como usar" and the buy card (`#brinde`, an opaque band like the brand manifesto: its `data-key="5"` repeats the buy
+card's key, so the film holds still while it passes) and a line in the buy card. The art
+(`public/campaign/brinde-derma-roller.webp`) is the roller cut out of the store's product photo — no pink boxes or
+case, black and silver — on the page's pearl with the aqua glow and the logo's gold orbit. Scripts and the original photo
+are in `scopes/serum-ghk-cu-scroll-landing/gift/` (`cutout.py`, then `make_gift.py`).
 
 On 04/12/2026 the offer changed from `Jdgx8s` (R$ 119,90), which had stopped loading (empty cart, R$ 0,00), to
 `ywhoEl` (R$ 279,90). Before switching offers, open `?offers=CODE-1` and `?offers=CODE-5` in the checkout: the API

@@ -5,6 +5,10 @@ import landscapeManifest from "./film-manifest.json";
 import portraitManifest from "./film-manifest-portrait.json";
 import { Film } from "./film.js";
 import { checkoutUrl, MAX_QUANTITY } from "./checkout.js";
+import { showLiveOffer } from "./offer.js";
+
+// Preço e nome vêm da Naxe: a chamada sai antes do filme, enquanto o véu de carregamento cobre a tela.
+showLiveOffer();
 
 const canvas = document.getElementById("film");
 const veil = document.getElementById("veil");
